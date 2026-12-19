@@ -1,0 +1,7 @@
+,bias,drift,dropout,noise,normal,stuck
+bias,0,0,0,0,0,0
+drift,0,0,0,0,0,0
+dropout,0,0,0,0,0,0
+noise,0,0,0,0,0,0
+normal,0,25,0,10,460,0
+stuck,0,0,0,0,0,0

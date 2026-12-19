@@ -1,0 +1,360 @@
+{
+  "experiment": "AEROTRUST Sensor Fault Diagnosis V3",
+  "source": "reports\\sensor_fault_experiment\\synthetic_sensor_fault_dataset.csv",
+  "seed": 42,
+  "rows": 96000,
+  "runs": 192,
+  "training_runs": 144,
+  "testing_runs": 48,
+  "training_rows": 69030,
+  "stable_test_rows": 23010,
+  "transition_test_rows": 990,
+  "boundary_policy": {
+    "window": 12,
+    "fault_start": 100,
+    "fault_end_exclusive": 400,
+    "excluded_start_indices": [
+      100,
+      110
+    ],
+    "excluded_end_indices": [
+      400,
+      410
+    ],
+    "excluded_per_faulty_run": 22
+  },
+  "algorithm": "Custom run-level bootstrap random forest",
+  "trees": 40,
+  "max_depth": 8,
+  "min_leaf": 20,
+  "features": [
+    "altitude",
+    "vertical_speed",
+    "normal_acceleration",
+    "altitude_delta",
+    "altitude_rolling_std",
+    "altitude_rolling_mean",
+    "vertical_speed_delta",
+    "vertical_speed_rolling_std",
+    "vertical_speed_rolling_mean",
+    "normal_acceleration_delta",
+    "normal_acceleration_rolling_std",
+    "normal_acceleration_rolling_mean"
+  ],
+  "dropout_flag_used": false,
+  "fault_type": {
+    "stable": {
+      "accuracy": 0.8556,
+      "macro_f1": 0.8378,
+      "macro_f1_supported_classes": 6,
+      "classes": {
+        "bias": {
+          "precision": 0.9477,
+          "recall": 0.9962,
+          "f1": 0.9713,
+          "support": 2601
+        },
+        "drift": {
+          "precision": 0.9962,
+          "recall": 0.8012,
+          "f1": 0.8881,
+          "support": 2601
+        },
+        "dropout": {
+          "precision": 1.0,
+          "recall": 0.8912,
+          "f1": 0.9425,
+          "support": 2601
+        },
+        "noise": {
+          "precision": 1.0,
+          "recall": 0.4783,
+          "f1": 0.6471,
+          "support": 2601
+        },
+        "normal": {
+          "precision": 0.7593,
+          "recall": 1.0,
+          "f1": 0.8632,
+          "support": 10005
+        },
+        "stuck": {
+          "precision": 1.0,
+          "recall": 0.5559,
+          "f1": 0.7146,
+          "support": 2601
+        }
+      },
+      "samples": 23010
+    },
+    "transition": {
+      "accuracy": 0.4949,
+      "macro_f1": 0.1714,
+      "macro_f1_supported_classes": 6,
+      "classes": {
+        "bias": {
+          "precision": 1.0,
+          "recall": 0.0202,
+          "f1": 0.0396,
+          "support": 99
+        },
+        "drift": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        },
+        "dropout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        },
+        "noise": {
+          "precision": 0.3544,
+          "recall": 0.2828,
+          "f1": 0.3146,
+          "support": 99
+        },
+        "normal": {
+          "precision": 0.5287,
+          "recall": 0.9293,
+          "f1": 0.674,
+          "support": 495
+        },
+        "stuck": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        }
+      },
+      "samples": 990
+    },
+    "fault_onset": {
+      "accuracy": 0.0606,
+      "macro_f1": 0.0746,
+      "macro_f1_supported_classes": 5,
+      "classes": {
+        "bias": {
+          "precision": 1.0,
+          "recall": 0.0202,
+          "f1": 0.0396,
+          "support": 99
+        },
+        "drift": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        },
+        "dropout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        },
+        "noise": {
+          "precision": 0.4058,
+          "recall": 0.2828,
+          "f1": 0.3333,
+          "support": 99
+        },
+        "normal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "stuck": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 99
+        }
+      },
+      "samples": 495
+    },
+    "fault_clearance": {
+      "accuracy": 0.9293,
+      "macro_f1": 0.9634,
+      "macro_f1_supported_classes": 1,
+      "classes": {
+        "bias": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "drift": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "dropout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "noise": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "normal": {
+          "precision": 1.0,
+          "recall": 0.9293,
+          "f1": 0.9634,
+          "support": 495
+        },
+        "stuck": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "samples": 495
+    }
+  },
+  "faulty_sensor": {
+    "stable": {
+      "accuracy": 0.9345,
+      "macro_f1": 0.9458,
+      "macro_f1_supported_classes": 4,
+      "classes": {
+        "altitude": {
+          "precision": 1.0,
+          "recall": 0.9843,
+          "f1": 0.9921,
+          "support": 3179
+        },
+        "none": {
+          "precision": 0.8691,
+          "recall": 1.0,
+          "f1": 0.93,
+          "support": 10005
+        },
+        "normal_acceleration": {
+          "precision": 1.0,
+          "recall": 0.7728,
+          "f1": 0.8718,
+          "support": 6069
+        },
+        "vertical_speed": {
+          "precision": 1.0,
+          "recall": 0.9792,
+          "f1": 0.9895,
+          "support": 3757
+        }
+      },
+      "samples": 23010
+    },
+    "transition": {
+      "accuracy": 0.4556,
+      "macro_f1": 0.3995,
+      "macro_f1_supported_classes": 4,
+      "classes": {
+        "altitude": {
+          "precision": 0.4917,
+          "recall": 0.7355,
+          "f1": 0.5894,
+          "support": 121
+        },
+        "none": {
+          "precision": 0.4652,
+          "recall": 0.5939,
+          "f1": 0.5217,
+          "support": 495
+        },
+        "normal_acceleration": {
+          "precision": 0.5526,
+          "recall": 0.1818,
+          "f1": 0.2736,
+          "support": 231
+        },
+        "vertical_speed": {
+          "precision": 0.2574,
+          "recall": 0.1818,
+          "f1": 0.2131,
+          "support": 143
+        }
+      },
+      "samples": 990
+    },
+    "fault_onset": {
+      "accuracy": 0.3172,
+      "macro_f1": 0.4877,
+      "macro_f1_supported_classes": 3,
+      "classes": {
+        "altitude": {
+          "precision": 1.0,
+          "recall": 0.7355,
+          "f1": 0.8476,
+          "support": 121
+        },
+        "none": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "normal_acceleration": {
+          "precision": 1.0,
+          "recall": 0.1818,
+          "f1": 0.3077,
+          "support": 231
+        },
+        "vertical_speed": {
+          "precision": 1.0,
+          "recall": 0.1818,
+          "f1": 0.3077,
+          "support": 143
+        }
+      },
+      "samples": 495
+    },
+    "fault_clearance": {
+      "accuracy": 0.5939,
+      "macro_f1": 0.7452,
+      "macro_f1_supported_classes": 1,
+      "classes": {
+        "altitude": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "none": {
+          "precision": 1.0,
+          "recall": 0.5939,
+          "f1": 0.7452,
+          "support": 495
+        },
+        "normal_acceleration": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "vertical_speed": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "samples": 495
+    }
+  },
+  "limitations": [
+    "Synthetic injected faults only",
+    "All runs derive from one 500-row C-130 baseline",
+    "Transition evaluation uses held-out runs from the same synthetic source",
+    "Not validated on real aircraft data",
+    "Not certified or suitable for operational flight decisions"
+  ]
+}
